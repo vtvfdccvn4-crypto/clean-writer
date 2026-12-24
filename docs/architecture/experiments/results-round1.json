@@ -1,0 +1,153 @@
+{
+  "in_place": {
+    "control_text_write": {
+      "result": true,
+      "autoWritesWithinDebounce": 1,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ]
+    },
+    "upload_image": {
+      "result": true,
+      "autoWritesWithinDebounce": 0,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "images/pic.png",
+        "sections/intro.md",
+        "settings.json"
+      ]
+    },
+    "rename_section": {
+      "result": true,
+      "autoWritesWithinDebounce": 0,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "sections/renamed.md",
+        "settings.json"
+      ]
+    },
+    "delete_section": {
+      "result": true,
+      "autoWritesWithinDebounce": 0,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "settings.json"
+      ]
+    },
+    "move_into_folder": {
+      "result": {
+        "success": false
+      },
+      "autoWritesWithinDebounce": 0,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ]
+    },
+    "create_folder": {
+      "result": {
+        "success": true,
+        "newPath": "sections/part"
+      },
+      "autoWritesWithinDebounce": 0,
+      "onDiskBeforeFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ],
+      "onDiskAfterFlush": [
+        "sections/intro.md",
+        "settings.json"
+      ]
+    }
+  },
+  "stale_version": {
+    "different_size": {
+      "created1": {
+        "success": true,
+        "newPath": "sections/a.md"
+      },
+      "readBack1": "# A first version\n",
+      "renamed": true,
+      "created2": {
+        "success": false,
+        "newPath": "sections/a.md"
+      },
+      "afterCreate": "",
+      "writeOutcomeAfter": "saved"
+    },
+    "same_size": {
+      "created1": {
+        "success": true,
+        "newPath": "sections/a.md"
+      },
+      "readBack1": "# AAAAAAAAAAAA\n",
+      "renamed": true,
+      "created2": {
+        "success": false,
+        "newPath": "sections/a.md"
+      },
+      "afterCreate": "",
+      "writeOutcomeAfter": "saved"
+    }
+  },
+  "settings_race": {
+    "renameOk": true,
+    "pageBreaksAfter": [
+      "c.md"
+    ],
+    "orderAfter": [],
+    "interpretation": "concurrent flag survived"
+  },
+  "sanitizer": {
+    "script": "",
+    "img_onerror": "<img src=\"x\" data-image-source=\"x\" data-ref=\"preview-source-0\">",
+    "md_js_link": "<p data-ref=\"preview-source-0\"><a>x</a></p>",
+    "raw_js_link": "<p data-ref=\"preview-source-0\"><a>x</a></p>",
+    "md_js_image": "<p data-ref=\"preview-source-0\"><img alt=\"x\" data-ref=\"preview-source-0-0\"></p>",
+    "svg_onload": "<p data-ref=\"preview-source-0\"></p>",
+    "svg_style": "<p data-ref=\"preview-source-0\">body{background:red}</p>",
+    "raw_style_tag": "body{display:none}",
+    "iframe": "",
+    "img_fixed_overlay": "<img style=\"position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999\" src=\"x\" data-image-source=\"x\" data-ref=\"preview-source-0\">",
+    "div_fixed_style": "<div>x</div>",
+    "data_url_link": "<p data-ref=\"preview-source-0\"><a>x</a></p>",
+    "form_action": "x",
+    "object_data": "<p data-ref=\"preview-source-0\"></p>",
+    "mxss_math": "<p data-ref=\"preview-source-0\">&#x3C;img src=x onerror=alert(1)><table data-ref=\"preview-source-0-0\"></table></p>",
+    "app_class_names": "<div class=\"pagedjs_page drawer app-shell\">x</div>",
+    "img_style_allowed_check": "<img src=\"x\" style=\"color:red\" data-image-source=\"x\" data-ref=\"preview-source-0\">",
+    "meta_refresh": "",
+    "base_tag": "",
+    "link_stylesheet": "",
+    "external_link_md": "<p data-ref=\"preview-source-0\"><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">ext</a></p>"
+  },
+  "budget_estimator_large": {
+    "sourceCharacters": 1563780,
+    "htmlCharacters": 2085392,
+    "estimate": {
+      "estimatedPages": 1275,
+      "imageCount": 0,
+      "textCharacters": 1529779,
+      "stallMs": 60000,
+      "ceilingMs": 2700000
+    }
+  }
+}
