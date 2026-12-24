@@ -1,0 +1,87 @@
+{
+  "stale_version_no_read": {
+    "create": {
+      "success": false,
+      "newPath": "sections/a.md"
+    },
+    "sizeAfterFailedCreate": 0,
+    "writeOutcomeWithoutHealingRead": "saved"
+  },
+  "stale_version_service_context": {
+    "sessionLevel": {
+      "success": false,
+      "newPath": "sections/a.md"
+    }
+  },
+  "settings_race_sweep": [
+    {
+      "delay": 0,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 1,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 2,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 3,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 5,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 8,
+      "renamed": true,
+      "flagSurvived": true
+    },
+    {
+      "delay": 13,
+      "renamed": true,
+      "flagSurvived": true
+    }
+  ],
+  "service_race": {
+    "renameOk": true,
+    "flagOk": true,
+    "pageBreaksAfter": [
+      "c.md"
+    ],
+    "orderAfter": []
+  },
+  "folder_round_trip": {
+    "before": [
+      "sections/a.md",
+      "sections/part/"
+    ],
+    "bundleFiles": [
+      "sections/a.md",
+      "settings.json"
+    ],
+    "afterReopen": [
+      "sections/a.md"
+    ],
+    "orderAfterReopen": [
+      "sections/part"
+    ]
+  },
+  "budget_typing_shape": {
+    "sourceCharacters": 2199959,
+    "estimate": {
+      "estimatedPages": 1810,
+      "imageCount": 0,
+      "textCharacters": 2171463,
+      "stallMs": 60000,
+      "ceilingMs": 2700000
+    }
+  }
+}
