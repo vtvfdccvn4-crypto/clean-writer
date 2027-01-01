@@ -88,7 +88,8 @@ export class EditorManager {
       setActiveFile: path => state.setActiveFile(path),
       activate: isLatest => this.handleSelectionChange(isLatest),
       reportError: (reason, error) => this.reportWorkflowError(`Unable to complete ${reason}.`, error),
-      isCurrentDocument: path => this.currentFilePath === path && state.current.activeFile === path
+      isCurrentDocument: path => this.currentFilePath === path && state.current.activeFile === path,
+      isActiveFile: path => state.current.activeFile === path
     });
     this.saveCoordinator = new EditorSaveCoordinator({
       getEditor: () => this.currentEditorView,
