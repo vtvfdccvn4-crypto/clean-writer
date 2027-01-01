@@ -7,6 +7,8 @@ export interface DocumentActivationDependencies {
   activate(isLatest: () => boolean): Promise<void>;
   reportError(reason: string, error: unknown): void;
   isCurrentDocument(path: string): boolean;
+  /** True while `path` is still the selected file, whether or not its editor has loaded yet. */
+  isActiveFile(path: string): boolean;
 }
 
 /** Owns document activation scheduling, supersession, and readiness waiting. */
@@ -52,6 +54,8 @@ export class DocumentActivationCoordinator {
       for (let attempt = 0; attempt < 3 && isCurrent(); attempt += 1) {
         await this.dependencies.activate(isCurrent);
         if (this.dependencies.isCurrentDocument(path)) return;
+        // Deselecting the file (for example, deleting it) while it opens supersedes this open without failing it.
+        if (!this.dependencies.isActiveFile(path)) return;
       }
       if (isCurrent()) throw new Error(`Unable to activate document: ${path}`);
     });
