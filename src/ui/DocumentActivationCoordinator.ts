@@ -51,6 +51,7 @@ export class DocumentActivationCoordinator {
     await this.navigation.navigate(async isCurrent => {
       for (let attempt = 0; attempt < 3 && isCurrent(); attempt += 1) {
         await this.dependencies.activate(isCurrent);
+        console.error('[diag] attempt', JSON.stringify({ path, attempt, current: this.dependencies.isCurrentDocument(path) }));
         if (this.dependencies.isCurrentDocument(path)) return;
       }
       if (isCurrent()) throw new Error(`Unable to activate document: ${path}`);

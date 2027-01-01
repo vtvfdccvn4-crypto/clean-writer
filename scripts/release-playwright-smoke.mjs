@@ -88,6 +88,7 @@ async function runFixture(fixture) {
     await page.goto(fixtureUrl(fixture), { waitUntil: 'load', timeout: timeoutMs });
     await page.waitForFunction(() => window.__HARNESS_RESULT__ !== undefined, null, { timeout: timeoutMs });
     result = await page.evaluate(() => window.__HARNESS_RESULT__);
+    if (pageErrors.length > 0) console.error('[diag-smoke]', fixture.name, JSON.stringify(consoleMessages.slice(-60)));
     if (result?.ok !== true) throw new Error(`returned failure: ${JSON.stringify(result).slice(0, 1000)}`);
     if (pageErrors.length > 0) throw new Error(`page errors: ${pageErrors.join(' | ')}`);
     fixture.validate(result);
@@ -103,7 +104,7 @@ async function runFixture(fixture) {
     elapsedMs: Date.now() - started,
     failure,
     pageErrors,
-    consoleMessages: failure === null ? undefined : consoleMessages.slice(-20),
+    consoleMessages: failure === null && pageErrors.length === 0 ? undefined : consoleMessages.slice(-60),
     result: failure === null && process.env.CLEAR_WRITER_SMOKE_VERBOSE !== '1' ? undefined : result
   };
 }
