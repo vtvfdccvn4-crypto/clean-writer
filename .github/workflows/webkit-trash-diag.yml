@@ -26,11 +26,10 @@ jobs:
       - name: Install WebKit
         run: npx playwright install webkit
         timeout-minutes: 10
-      - name: Run trash fixture in WebKit with diagnostics
+      - name: Run all fixtures in WebKit with diagnostics
         run: node scripts/release-playwright-smoke.mjs 2>&1 | tee "$RUNNER_TEMP/trash-webkit.log"
         env:
           CLEAR_WRITER_SMOKE_BROWSER: webkit
-          CLEAR_WRITER_SMOKE_FIXTURES: browser-trash-smoke
         continue-on-error: true
       - name: Upload diagnostics
         if: always()
