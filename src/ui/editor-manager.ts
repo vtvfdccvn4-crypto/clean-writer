@@ -88,7 +88,7 @@ export class EditorManager {
       setActiveFile: path => state.setActiveFile(path),
       activate: isLatest => this.handleSelectionChange(isLatest),
       reportError: (reason, error) => this.reportWorkflowError(`Unable to complete ${reason}.`, error),
-      isCurrentDocument: path => this.currentFilePath === path && state.current.activeFile === path
+      isCurrentDocument: path => { const ok = this.currentFilePath === path && state.current.activeFile === path; if (!ok) console.error('[diag] not current', JSON.stringify({ path, currentFilePath: this.currentFilePath, activeFile: state.current.activeFile })); return ok; }
     });
     this.saveCoordinator = new EditorSaveCoordinator({
       getEditor: () => this.currentEditorView,
@@ -214,8 +214,10 @@ export class EditorManager {
     // event runs, so flush the editor using its captured project/file identity
     // before destroying it or reading the next document.
     const previousFile = this.currentFilePath;
+    console.error('[diag] selection change start', JSON.stringify({ previousFile, activeFile: state.current.activeFile }));
     try {
       await this.flushCurrentDocument();
+      console.error('[diag] flushed', JSON.stringify({ isLatest: isLatest() }));
     } catch (error) {
       if (previousFile && state.current.activeFile !== previousFile) {
         state.setActiveFile(previousFile);
@@ -226,7 +228,7 @@ export class EditorManager {
     }
     this.statusController.setActiveSection(null);
     
-    if (!isLatest()) return;
+    if (!isLatest()) { console.error('[diag] superseded', JSON.stringify({ activeFile: state.current.activeFile })); return; }
     const { isFullDocMode, activeFile } = state.current;
 
     if (!projectSession.isProjectPresent()) {

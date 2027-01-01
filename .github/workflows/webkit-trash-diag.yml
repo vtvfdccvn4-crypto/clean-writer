@@ -1,0 +1,40 @@
+name: WebKit trash fixture diagnostics
+
+# Temporary diagnostic workflow on the throwaway branch claude/webkit-trash-diag. Not for merge.
+on:
+  push:
+    branches: [claude/webkit-trash-diag]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install WebKit system dependencies
+        run: npx playwright install-deps webkit
+        timeout-minutes: 20
+      - name: Install WebKit
+        run: npx playwright install webkit
+        timeout-minutes: 10
+      - name: Run trash fixture in WebKit with diagnostics
+        run: node scripts/release-playwright-smoke.mjs 2>&1 | tee "$RUNNER_TEMP/trash-webkit.log"
+        env:
+          CLEAR_WRITER_SMOKE_BROWSER: webkit
+          CLEAR_WRITER_SMOKE_FIXTURES: browser-trash-smoke
+        continue-on-error: true
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trash-webkit-diagnostics
+          path: ${{ runner.temp }}/trash-webkit.log
